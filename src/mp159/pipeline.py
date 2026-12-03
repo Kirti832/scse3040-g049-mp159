@@ -107,7 +107,19 @@ def clean_dataset(
     date_col: str = "date",
     drop_dupes: bool = True,
 ) -> pd.DataFrame:
-    """Apply all confirmed data cleaning fixes."""
+    """
+    Clean the dataset by removing duplicates, correcting unit errors,
+    standardising spelling variants, and fixing stuck sensor readings.
+
+    Args:
+        df: Raw input DataFrame.
+        findings: Dictionary containing detected data-quality issues.
+        date_col: Name of the date column.
+        drop_dupes: Whether to remove duplicate rows.
+
+    Returns:
+        A cleaned DataFrame.
+    """
     out = df.copy()
     issues = findings.get("data_issues", findings)
     if drop_dupes and issues.get("duplicate_rows", {}).get("present"):
