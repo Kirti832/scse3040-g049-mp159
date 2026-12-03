@@ -1,4 +1,4 @@
-# 🌍 Tomorrow's Air Quality – Jaipur (MP159)
+# 🌍 Tomorrow's Air Quality – Jaipur (MP159) MLOPS Project
 
 ### Group G049 | SCSE3040 – MLOps | Batch 25
 
