@@ -1,32 +1,61 @@
-#Kubernetes manifest
+
+# Kubernetes Deployment manifest for MP159
 apiVersion: apps/v1
 kind: Deployment
+
 metadata:
   name: mp159-api
+  labels:
+    app: mp159-api
+
 spec:
   replicas: 4
+
   selector:
     matchLabels:
       app: mp159-api
+
   template:
     metadata:
       labels:
         app: mp159-api
+
     spec:
       containers:
         - name: mp159-api
           image: mp159-api:1.0
+          imagePullPolicy: IfNotPresent
+
           ports:
-            - containerPort: 8000
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          env:
+            - name: MP159_MODEL_PATH
+              value: /app/models/model.joblib
+
+            - name: MP159_FINDINGS_PATH
+              value: /app/reports/findings.yaml
+
           readinessProbe:
             httpGet:
               path: /health
-              port: 8000
+              port: http
             initialDelaySeconds: 5
             periodSeconds: 10
+
           livenessProbe:
             httpGet:
               path: /health
-              port: 8000
+              port: http
             initialDelaySeconds: 20
             periodSeconds: 15
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
