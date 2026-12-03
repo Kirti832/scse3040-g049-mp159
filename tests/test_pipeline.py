@@ -80,3 +80,22 @@ def test_add_engineered_features_creates_expected_columns():
     feat = add_engineered_features(df, date_col="date")
     for col in ["month", "day_of_week", "is_weekend", "stagnation_ratio", "fire_heat_index"]:
         assert col in feat.columns
+
+def test_add_engineered_features_calculates_values():
+    df = pd.DataFrame(
+        {
+            "date": ["2026-01-10"],
+            "pm25_today": [150.0],
+            "wind_kmph": [5.0],
+            "stubble_fires": [50.0],
+            "temp_c": [20.0],
+        }
+    )
+
+    feat = add_engineered_features(df, date_col="date")
+
+    assert feat.loc[0, "month"] == 1
+    assert feat.loc[0, "day_of_week"] == 5
+    assert feat.loc[0, "is_weekend"] == 0
+    assert pd.notna(feat.loc[0, "stagnation_ratio"])
+    assert pd.notna(feat.loc[0, "fire_heat_index"])
