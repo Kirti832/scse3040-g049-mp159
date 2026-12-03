@@ -1,4 +1,5 @@
-﻿apiVersion: apps/v1
+#Kubernetes manifest
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: mp159-api
